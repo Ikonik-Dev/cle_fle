@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Séance 1 : on découvre les maths en jouant — Maths FLE</title>
+  <meta name="description" content="Séance 1 : se présenter, les mots des maths, un défi sur les 4 opérations, des astuces de calcul et des problèmes de la vie courante.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/reglages.js"></script>
+</head>
+<body>
+  <noscript><p class="carte">Cette page a besoin de JavaScript pour fonctionner. Demande à ton formateur de l'activer.</p></noscript>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-ligne">
+      <h1>Séance 1 · On découvre les maths en jouant</h1>
+      <div class="entete-outils">
+        <a class="btn btn-clair" href="../index.html"><span aria-hidden="true">🏠</span> Accueil</a>
+        <span class="etoiles" role="status" aria-label="Mes étoiles"><span aria-hidden="true">⭐</span> <span id="compteur-etoiles">0</span> <span class="sr-only">étoiles</span></span>
+        <span id="reglages-bouton"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur">
+    <nav aria-label="Les 6 étapes de la séance">
+      <ol class="parcours" id="parcours"></ol>
+    </nav>
+    <p id="etape-texte" class="discret" aria-live="polite"></p>
+    <div class="barre" role="progressbar" aria-label="Avancement dans la séance" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span id="barre-av"></span></div>
+
+    <!-- ============ ÉTAPE 1 : BRISE-GLACE ============ -->
+    <section class="etape" id="s0" aria-labelledby="t0" data-titre-court="On se présente">
+      <h2 id="t0" tabindex="-1">1. On se présente</h2>
+      <p class="astuce"><strong>Ici, on joue.</strong> Il n'y a pas de mauvaise réponse. On parle, on écoute, on rigole.</p>
+
+      <div class="carte" id="de-carte">
+        <h3>🎲 Le dé des questions</h3>
+        <ol>
+          <li>Lance le dé.</li>
+          <li>Lis la question.</li>
+          <li>Réponds avec une phrase.</li>
+          <li>Passe le tour à la personne à côté de toi.</li>
+        </ol>
+        <div class="rangee">
+          <div class="de" id="de" role="img" aria-label="Dé : pas encore lancé"></div>
+          <button type="button" class="btn" id="btn-de"><span aria-hidden="true">🎲</span> Lancer le dé</button>
+        </div>
+        <p class="question-de" id="question-de" role="status" aria-live="polite"></p>
+        <h4>Les 6 questions du dé</h4>
+        <ol id="liste-questions-de"></ol>
+      </div>
+
+      <div class="carte" id="mon-nombre">
+        <h3>🔢 Mon nombre</h3>
+        <p>Choisis un nombre qui parle de toi. Par exemple : ton âge, le nombre d'enfants, le nombre de langues que tu parles.</p>
+        <p class="astuce">Je dis : « Mon nombre est <strong>…</strong>. C'est parce que <strong>…</strong>. »</p>
+        <div class="no-print">
+          <label for="nombre-saisi">Écris ton nombre (de 0 à 999 999)</label><br>
+          <div class="rangee">
+            <input type="text" inputmode="numeric" id="nombre-saisi" autocomplete="off" size="9" aria-describedby="nombre-aide">
+            <button type="button" class="btn" id="btn-lettres">Écrire en lettres</button>
+          </div>
+          <p id="nombre-aide" class="discret">Exemple : 24</p>
+        </div>
+        <p class="grand" id="nombre-lettres" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="rangee"><button type="button" class="btn btn-imprimer" data-imprimer="s0" data-titre="Séance 1 : on se présente"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+    </section>
+
+    <!-- ============ ÉTAPE 2 : LES MOTS DES MATHS ============ -->
+    <section class="etape" id="s1" aria-labelledby="t1" data-titre-court="Les mots des maths" hidden>
+      <h2 id="t1" tabindex="-1">2. Les mots des maths</h2>
+      <p>Pour faire des maths, on a besoin de mots. Voici les mots importants. Clique sur « Écouter » pour entendre.</p>
+
+      <div class="grille" id="mots">
+        <article class="carte mot"><span class="symbole" aria-hidden="true">+</span><span class="nom">plus</span>
+          <p data-lire>J'ajoute.</p><span class="exemple">3 + 2 = 5</span>
+          <p>Le résultat s'appelle <strong>la somme</strong>. On dit aussi <strong>le total</strong>.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">−</span><span class="nom">moins</span>
+          <p data-lire>J'enlève.</p><span class="exemple">5 − 2 = 3</span>
+          <p>Le résultat s'appelle <strong>la différence</strong>. On dit aussi <strong>le reste</strong>.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">×</span><span class="nom">fois</span>
+          <p data-lire>Je répète.</p><span class="exemple">3 × 4 = 12</span>
+          <p>3 × 4, c'est 4 + 4 + 4. Le résultat s'appelle <strong>le produit</strong>.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">÷</span><span class="nom">divisé par</span>
+          <p data-lire>Je partage en parts égales.</p><span class="exemple">12 ÷ 3 = 4</span>
+          <p>Le résultat s'appelle <strong>le quotient</strong>.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">=</span><span class="nom">égale</span>
+          <p data-lire>Voici le résultat.</p><span class="exemple">2 + 2 = 4</span>
+          <p>À gauche du signe =, on calcule. À droite, on écrit le résultat.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">↑1</span><span class="nom">la retenue</span>
+          <p data-lire>Je garde un chiffre pour la colonne d'à côté.</p><span class="exemple">8 + 7 = 15</span>
+          <p>J'écris 5. Je retiens 1. Je l'ajoute à la colonne suivante.</p></article>
+        <article class="carte mot"><span class="symbole" aria-hidden="true">r</span><span class="nom">le reste</span>
+          <p data-lire>C'est ce qui reste après le partage.</p><span class="exemple">7 bonbons, 2 enfants</span>
+          <p>Chacun a 3 bonbons. Il reste 1 bonbon.</p></article>
+      </div>
+
+      <div class="carte" id="quiz-mots">
+        <h3>🎯 Quel est le bon mot ?</h3>
+        <p>Lis l'opération. Choisis comment on la dit.</p>
+        <p class="operation" id="quiz-op" aria-live="polite"></p>
+        <div class="rangee" id="quiz-choix" role="group" aria-label="Choisis une réponse"></div>
+        <p class="retour" id="quiz-retour" role="status" aria-live="polite"></p>
+        <div class="rangee">
+          <button type="button" class="btn btn-clair" id="quiz-suite" hidden>Question suivante →</button>
+          <span id="quiz-score" class="discret"></span>
+        </div>
+      </div>
+
+      <div class="rangee"><button type="button" class="btn btn-imprimer" data-imprimer="mots" data-titre="Les mots des maths"><span aria-hidden="true">🖨️</span> Lancer l'impression des mots</button></div>
+    </section>
+
+    <!-- ============ ÉTAPE 3 : LE DÉFI ============ -->
+    <section class="etape" id="s2" aria-labelledby="t2" data-titre-court="Le défi" hidden>
+      <h2 id="t2" tabindex="-1">3. Le défi des 4 opérations</h2>
+      <p>Choisis une opération et un niveau. Tu as 5 questions. Tu peux prendre une feuille et un stylo.</p>
+      <p class="astuce">Ce n'est pas un examen. Ça sert à trouver <strong>où tu en es</strong> pour mieux t'aider.</p>
+
+      <div class="carte" id="defi-choix">
+        <h3>1. Je choisis</h3>
+        <div class="reglage"><span class="reglage-titre" id="g-op">Opération</span>
+          <div class="rangee" role="group" aria-labelledby="g-op" id="defi-ops">
+            <button type="button" class="btn btn-clair" data-op="add" aria-pressed="true"><span aria-hidden="true">➕</span> Addition</button>
+            <button type="button" class="btn btn-clair" data-op="sub" aria-pressed="false"><span aria-hidden="true">➖</span> Soustraction</button>
+            <button type="button" class="btn btn-clair" data-op="mul" aria-pressed="false"><span aria-hidden="true">✖️</span> Multiplication</button>
+            <button type="button" class="btn btn-clair" data-op="div" aria-pressed="false"><span aria-hidden="true">➗</span> Division</button>
+          </div></div>
+        <div class="reglage"><span class="reglage-titre" id="g-niv">Niveau</span>
+          <div class="rangee" role="group" aria-labelledby="g-niv" id="defi-niveaux">
+            <button type="button" class="btn btn-clair" data-niv="1" aria-pressed="true">Facile <span aria-hidden="true">⭐</span></button>
+            <button type="button" class="btn btn-clair" data-niv="2" aria-pressed="false">Moyen <span aria-hidden="true">⭐⭐</span></button>
+            <button type="button" class="btn btn-clair" data-niv="3" aria-pressed="false">Costaud <span aria-hidden="true">⭐⭐⭐</span></button>
+          </div></div>
+        <button type="button" class="btn" id="defi-go"><span aria-hidden="true">🚀</span> Commencer le défi</button>
+      </div>
+
+      <div class="carte" id="defi-jeu" hidden>
+        <h3 id="defi-titre-q"></h3>
+        <p class="operation" id="defi-op"></p>
+        <pre class="pose" id="defi-pose" aria-hidden="true" hidden></pre>
+        <div class="rangee">
+          <label for="defi-rep" class="sr-only" id="defi-label">Ta réponse</label>
+          <input type="text" inputmode="numeric" autocomplete="off" class="reponse" id="defi-rep" aria-describedby="defi-retour">
+          <button type="button" class="btn" id="defi-valider">Valider</button>
+          <button type="button" class="btn btn-clair" id="defi-passer">Je passe</button>
+        </div>
+        <div class="rangee" style="margin-top:.8rem">
+          <button type="button" class="btn btn-clair" id="defi-poser" aria-pressed="false">Voir l'opération posée</button>
+          <button type="button" class="btn btn-clair" id="defi-ecouter"><span aria-hidden="true">🔊</span> Écouter</button>
+        </div>
+        <p class="retour" id="defi-retour" role="status" aria-live="polite"></p>
+        <div class="rangee"><button type="button" class="btn" id="defi-suite" hidden>Question suivante →</button></div>
+      </div>
+
+      <div class="carte" id="defi-fin" hidden>
+        <h3>🏁 Défi terminé !</h3>
+        <p class="grand" id="defi-bilan" role="status"></p>
+        <div class="rangee">
+          <button type="button" class="btn" id="defi-refaire">Refaire un défi</button>
+          <button type="button" class="btn btn-clair" id="defi-niv-suivant">Niveau suivant</button>
+        </div>
+      </div>
+
+      <div class="carte" id="defi-resultats">
+        <h3>📋 Mes résultats</h3>
+        <p id="defi-resultats-vide">Tu n'as pas encore fait de défi.</p>
+        <div class="table-defilante"><table class="resume" id="defi-table" hidden>
+          <caption class="sr-only">Résultats du défi : bonnes réponses sur le nombre de questions</caption>
+          <thead><tr><th scope="col">Opération</th><th scope="col">Facile</th><th scope="col">Moyen</th><th scope="col">Costaud</th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="rangee">
+          <button type="button" class="btn btn-imprimer" id="defi-imp-feuille"><span aria-hidden="true">🖨️</span> Lancer l'impression d'une feuille d'exercices</button>
+          <button type="button" class="btn btn-imprimer" id="defi-imp-resultats"><span aria-hidden="true">🖨️</span> Lancer l'impression de mes résultats</button>
+        </div>
+        <p class="discret">La feuille d'exercices utilise l'opération et le niveau choisis plus haut. Il y a de la place pour montrer comment tu calcules.</p>
+      </div>
+    </section>
+
+    <!-- ============ ÉTAPE 4 : LES ASTUCES ============ -->
+    <section class="etape" id="s3" aria-labelledby="t3" data-titre-court="Les astuces" hidden>
+      <h2 id="t3" tabindex="-1">4. Les astuces pour calculer</h2>
+      <p>Il existe des trucs pour calculer plus vite. Ils viennent de plusieurs pays. Essaie-les !</p>
+      <nav aria-label="Aller à une astuce"><ul class="rangee" style="list-style:none;padding:0">
+        <li><a class="btn btn-clair" href="#doigts">🖐️ Table de 9</a></li>
+        <li><a class="btn btn-clair" href="#japon">✏️ Traits</a></li>
+        <li><a class="btn btn-clair" href="#astuces-liste">🧠 Petites astuces</a></li>
+        <li><a class="btn btn-clair" href="#memory">🃏 Mémory</a></li>
+      </ul></nav>
+
+      <div class="carte" id="doigts">
+        <h3>🖐️ La table de 9 avec les mains</h3>
+        <ol>
+          <li>Mets tes deux mains devant toi.</li>
+          <li>Numérote tes doigts de 1 à 10, de gauche à droite.</li>
+          <li>Pour calculer <strong>9 × 4</strong> : plie le doigt n° 4.</li>
+          <li>À gauche du doigt plié : 3 doigts. Ce sont les <strong>dizaines</strong>.</li>
+          <li>À droite du doigt plié : 6 doigts. Ce sont les <strong>unités</strong>.</li>
+          <li>Résultat : <strong>36</strong>.</li>
+        </ol>
+        <div class="no-print">
+          <p>À toi : clique sur un doigt.</p>
+          <div class="mains" id="mains" role="group" aria-label="Mes 10 doigts, numérotés de 1 à 10"></div>
+          <p class="resultat-doigts" id="doigts-resultat" role="status" aria-live="polite"></p>
+        </div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="doigts" data-titre="La table de 9 avec les mains"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+      </div>
+
+      <div class="carte japon" id="japon">
+        <h3>✏️ La multiplication avec des traits</h3>
+        <p>Cette méthode vient d'Asie. On dessine des traits. On compte les points où les traits se croisent.</p>
+        <ol>
+          <li>Premier nombre : on dessine des traits <strong>bleus</strong>. 1 chiffre = 1 groupe de traits.</li>
+          <li>Deuxième nombre : on dessine des traits <strong>orange</strong>, qui croisent les bleus.</li>
+          <li>On compte les points de croisement, zone par zone.</li>
+        </ol>
+        <div class="no-print">
+          <div class="rangee">
+            <label for="j-a">Premier nombre</label>
+            <input type="text" inputmode="numeric" id="j-a" class="reponse" value="12" maxlength="2" autocomplete="off">
+            <label for="j-b">Deuxième nombre</label>
+            <input type="text" inputmode="numeric" id="j-b" class="reponse" value="13" maxlength="2" autocomplete="off">
+          </div>
+          <div class="rangee" style="margin-top:.8rem">
+            <button type="button" class="btn" id="j-dessiner">Dessiner</button>
+            <button type="button" class="btn btn-clair" id="j-hasard">Nombres au hasard</button>
+          </div>
+          <p class="discret">Choisis deux nombres de 2 chiffres, sans le chiffre 0. Exemple : 12 et 13.</p>
+        </div>
+        <p class="retour" id="j-erreur" role="alert"></p>
+        <div id="j-sortie"></div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="japon" data-titre="La multiplication avec des traits"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+      </div>
+
+      <div class="carte" id="astuces-liste">
+        <h3>🧠 Les petites astuces</h3>
+        <div class="astuce"><strong>+ 9</strong> : j'ajoute 10, puis j'enlève 1.<br><span class="exemple">34 + 9 → 44 − 1 = 43</span></div>
+        <div class="astuce"><strong>Compléter à 10</strong> : je fais d'abord 10, puis j'ajoute le reste.<br><span class="exemple">7 + 5 → 7 + 3 = 10, puis 10 + 2 = 12</span></div>
+        <div class="astuce"><strong>× 10</strong> : je mets un 0 à droite.<br><span class="exemple">7 × 10 = 70</span></div>
+        <div class="astuce"><strong>× 5</strong> : je fais × 10, puis je prends la moitié.<br><span class="exemple">6 × 5 → 6 × 10 = 60 → la moitié : 30</span></div>
+        <div class="astuce"><strong>× 2</strong> c'est le <strong>double</strong>. <strong>÷ 2</strong> c'est la <strong>moitié</strong>.<br><span class="exemple">double de 14 = 28 · moitié de 28 = 14</span></div>
+        <div class="astuce"><strong>× 4</strong> : je fais le double, puis encore le double.<br><span class="exemple">7 × 4 → 14 → 28</span></div>
+        <div class="astuce"><strong>On peut changer l'ordre</strong> pour + et ×.<br><span class="exemple">3 × 8 = 8 × 3 · 4 + 9 = 9 + 4</span></div>
+        <div class="astuce"><strong>Vérifier</strong> avec un nombre rond : si le résultat est très loin, je recommence.<br><span class="exemple">98 + 51 → à peu près 100 + 50 = 150</span></div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="astuces-liste" data-titre="Les petites astuces"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+      </div>
+
+      <div class="carte" id="memory">
+        <h3>🃏 Le jeu de mémoire</h3>
+        <p>Retourne deux cartes. Trouve une opération et son résultat. Quand tu as trouvé toutes les paires, tu gagnes.</p>
+        <div class="memory" id="memory-grille"></div>
+        <p class="retour" id="memory-retour" role="status" aria-live="polite"></p>
+        <div class="rangee" style="margin-top:.8rem">
+          <button type="button" class="btn" id="memory-nouveau">Nouvelle partie</button>
+          <span class="discret" id="memory-coups"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÉTAPE 5 : VIE COURANTE ============ -->
+    <section class="etape" id="s4" aria-labelledby="t4" data-titre-court="La vie de tous les jours" hidden>
+      <h2 id="t4" tabindex="-1">5. Les maths dans la vie de tous les jours</h2>
+      <p>On fait des maths au magasin, dans le bus, au travail. Lis chaque histoire. Trouve la réponse. Le bouton « Aide » te dit quelle opération utiliser.</p>
+      <div class="grille" id="problemes"></div>
+      <div class="rangee" style="margin-top:1rem">
+        <button type="button" class="btn" id="pb-nouveaux">Nouvelles histoires</button>
+        <button type="button" class="btn btn-imprimer" id="pb-imprimer"><span aria-hidden="true">🖨️</span> Lancer l'impression</button>
+      </div>
+    </section>
+
+    <!-- ============ ÉTAPE 6 : BILAN ============ -->
+    <section class="etape" id="s5" aria-labelledby="t5" data-titre-court="Mon bilan" hidden>
+      <h2 id="t5" tabindex="-1">6. Mon bilan</h2>
+      <p>Bravo ! Tu as fini la séance. Dis-nous ce que tu en penses. Il n'y a pas de bonne ou de mauvaise réponse.</p>
+      <p class="grand">Mes étoiles : <strong><span id="bilan-etoiles">0</span></strong> <span aria-hidden="true">⭐</span></p>
+
+      <form id="bilan-form" onsubmit="return false">
+        <fieldset><legend>Les mots des maths, pour moi c'est…</legend><div class="choix">
+          <label><input type="radio" name="b-mots" value="Facile"> 😀 Facile</label>
+          <label><input type="radio" name="b-mots" value="Ça va"> 🙂 Ça va</label>
+          <label><input type="radio" name="b-mots" value="Difficile"> 😕 Difficile</label></div></fieldset>
+        <fieldset><legend>Les 4 opérations, pour moi c'est…</legend><div class="choix">
+          <label><input type="radio" name="b-ops" value="Facile"> 😀 Facile</label>
+          <label><input type="radio" name="b-ops" value="Ça va"> 🙂 Ça va</label>
+          <label><input type="radio" name="b-ops" value="Difficile"> 😕 Difficile</label></div></fieldset>
+        <fieldset><legend>Les problèmes de la vie, pour moi c'est…</legend><div class="choix">
+          <label><input type="radio" name="b-pb" value="Facile"> 😀 Facile</label>
+          <label><input type="radio" name="b-pb" value="Ça va"> 🙂 Ça va</label>
+          <label><input type="radio" name="b-pb" value="Difficile"> 😕 Difficile</label></div></fieldset>
+        <fieldset><legend>Ce que j'ai préféré (tu peux choisir plusieurs réponses)</legend><div class="choix">
+          <label><input type="checkbox" name="b-aime" value="Le dé"> 🎲 Le dé</label>
+          <label><input type="checkbox" name="b-aime" value="Mon nombre"> 🔢 Mon nombre</label>
+          <label><input type="checkbox" name="b-aime" value="Le défi"> 🚀 Le défi</label>
+          <label><input type="checkbox" name="b-aime" value="Les doigts"> 🖐️ Les doigts</label>
+          <label><input type="checkbox" name="b-aime" value="Les traits"> ✏️ Les traits</label>
+          <label><input type="checkbox" name="b-aime" value="Le mémory"> 🃏 Le mémory</label>
+          <label><input type="checkbox" name="b-aime" value="Les histoires"> 🛒 Les histoires</label></div></fieldset>
+        <div class="rangee">
+          <label for="b-mot">Un mot de maths que je n'ai pas compris :</label>
+          <input type="text" id="b-mot" size="22" autocomplete="off">
+        </div>
+      </form>
+      <div class="rangee" style="margin-top:1rem">
+        <button type="button" class="btn btn-imprimer" id="bilan-imprimer"><span aria-hidden="true">🖨️</span> Lancer l'impression de mon bilan</button>
+      </div>
+      <p class="discret">Ton bilan reste sur cet écran. Il n'est envoyé nulle part. Tu peux l'imprimer pour le donner au formateur.</p>
+    </section>
+
+    <div class="navigation-etapes">
+      <button type="button" class="btn btn-clair" id="btn-prec"><span aria-hidden="true">←</span> Étape précédente</button>
+      <button type="button" class="btn" id="btn-suiv">Étape suivante <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>Maths FLE · séance 1. Les réglages d'affichage (bouton « Affichage ») restent sur cet ordinateur. Aucun nom, aucune donnée n'est envoyé.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/exercices.js"></script>
+  <script src="../assets/js/outils.js"></script>
+  <script src="../assets/js/seance-01.js"></script>
+</body>
+</html>
