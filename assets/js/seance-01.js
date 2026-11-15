@@ -18,34 +18,12 @@
   function retour(n, texte, type) { n.textContent = texte; n.className = 'retour' + (type ? ' ' + type : ''); }
 
   /* =========================================================
-     Parcours en 6 étapes
+     Parcours en 6 étapes (logique commune : Outils.parcours)
      ========================================================= */
-  var sections = $$('main > section.etape');
-  var courante = 0;
-
-  sections.forEach(function (s, i) {
-    var b = el('button', { type: 'button', classe: 'btn btn-clair', html: '<span aria-hidden="true">' + (i + 1) + '.</span> ' + O.echapper(s.getAttribute('data-titre-court')) });
-    b.addEventListener('click', function () { aller(i, true); });
-    $('#parcours').appendChild(el('li', {}, [b]));
+  var parcours = O.parcours('main > section.etape', function (section) {
+    if (section.id === 's5') { $('#bilan-etoiles').textContent = O.totalEtoiles(); }
   });
-
-  function aller(i, focus) {
-    courante = Math.max(0, Math.min(sections.length - 1, i));
-    sections.forEach(function (s, k) { s.hidden = k !== courante; });
-    $$('#parcours .btn').forEach(function (b, k) {
-      if (k === courante) { b.setAttribute('aria-current', 'step'); } else { b.removeAttribute('aria-current'); }
-    });
-    $('#etape-texte').textContent = 'Étape ' + (courante + 1) + ' sur ' + sections.length + ' : ' + sections[courante].getAttribute('data-titre-court');
-    $('#barre-av').style.width = Math.round(((courante + 1) / sections.length) * 100) + '%';
-    $('[role="progressbar"]').setAttribute('aria-valuenow', String(courante + 1));
-    $('#btn-prec').disabled = courante === 0;
-    $('#btn-suiv').disabled = courante === sections.length - 1;
-    if (sections[courante].id === 's5') { $('#bilan-etoiles').textContent = O.totalEtoiles(); }
-    if (focus) { var h = $('h2', sections[courante]); if (h) { h.focus(); } window.scrollTo(0, 0); }
-    try { history.replaceState(null, '', '#' + sections[courante].id); } catch (e) { /* ok */ }
-  }
-  $('#btn-prec').addEventListener('click', function () { aller(courante - 1, true); });
-  $('#btn-suiv').addEventListener('click', function () { aller(courante + 1, true); });
+  var sections = parcours.sections;
 
   /* =========================================================
      Étape 1 — Brise-glace
@@ -608,7 +586,4 @@
      Démarrage
      ========================================================= */
   O.brancherImpression();
-  var cible = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-  var secCible = cible ? cible.closest('section.etape') : null;
-  aller(secCible ? sections.indexOf(secCible) : 0, false);
 })();

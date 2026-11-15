@@ -126,5 +126,46 @@
     });
   };
 
+  /* ---------- Parcours en étapes (séances) ----------
+     Attend dans la page : #parcours (liste), #etape-texte, #barre-av, [role=progressbar], #btn-prec, #btn-suiv.
+     Chaque section porte data-titre-court. onChange(section, index) est appelé à chaque changement. */
+  Outils.parcours = function (selecteurSections, onChange) {
+    var q = function (s) { return document.querySelector(s); };
+    var sections = Array.prototype.slice.call(document.querySelectorAll(selecteurSections));
+    var courante = 0;
+
+    sections.forEach(function (s, i) {
+      var b = Outils.el('button', { type: 'button', classe: 'btn btn-clair', html: '<span aria-hidden="true">' + (i + 1) + '.</span> ' + Outils.echapper(s.getAttribute('data-titre-court')) });
+      b.addEventListener('click', function () { aller(i, true); });
+      q('#parcours').appendChild(Outils.el('li', {}, [b]));
+    });
+
+    function aller(i, focus) {
+      courante = Math.max(0, Math.min(sections.length - 1, i));
+      sections.forEach(function (s, k) { s.hidden = k !== courante; });
+      Array.prototype.forEach.call(document.querySelectorAll('#parcours .btn'), function (b, k) {
+        if (k === courante) { b.setAttribute('aria-current', 'step'); } else { b.removeAttribute('aria-current'); }
+      });
+      q('#etape-texte').textContent = 'Étape ' + (courante + 1) + ' sur ' + sections.length + ' : ' + sections[courante].getAttribute('data-titre-court');
+      q('#barre-av').style.width = Math.round(((courante + 1) / sections.length) * 100) + '%';
+      q('[role="progressbar"]').setAttribute('aria-valuenow', String(courante + 1));
+      q('[role="progressbar"]').setAttribute('aria-valuemax', String(sections.length));
+      q('#btn-prec').disabled = courante === 0;
+      q('#btn-suiv').disabled = courante === sections.length - 1;
+      if (onChange) { onChange(sections[courante], courante); }
+      if (focus) { var h = sections[courante].querySelector('h2'); if (h) { h.focus(); } window.scrollTo(0, 0); }
+      try { history.replaceState(null, '', '#' + sections[courante].id); } catch (e) { /* pas grave */ }
+    }
+    q('#btn-prec').addEventListener('click', function () { aller(courante - 1, true); });
+    q('#btn-suiv').addEventListener('click', function () { aller(courante + 1, true); });
+
+    // Départ : l'étape demandée dans l'adresse (#s2…), sinon la première.
+    var cible = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    var sec = cible ? cible.closest(selecteurSections) : null;
+    aller(sec ? sections.indexOf(sec) : 0, false);
+
+    return { aller: aller, sections: sections, courante: function () { return courante; } };
+  };
+
   window.Outils = Outils;
 })();

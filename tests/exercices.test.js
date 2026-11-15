@@ -151,6 +151,28 @@ test('problèmes : réponse cohérente avec l\'opération, 300 tirages par modè
     }
   }
 });
+test('problèmes : le schéma est cohérent avec la réponse (parties et groupes)', () => {
+  for (let i = 0; i < E.nbProblemes; i++) {
+    for (let k = 0; k < 300; k++) {
+      const p = E.probleme(i), s = p.schema;
+      assert.ok(s && (s.type === 'parties' || s.type === 'groupes'), p.texte);
+      if (s.type === 'parties') {
+        const inconnus = [s.total, ...s.parties].filter(v => v === null).length;
+        assert.strictEqual(inconnus, 1, 'une seule valeur inconnue : ' + p.texte);
+        if (s.total === null) { assert.strictEqual(s.parties.reduce((a, b) => a + b, 0), p.reponse, p.texte); }
+        else { const connu = s.parties.filter(v => v !== null).reduce((a, b) => a + b, 0); assert.strictEqual(s.total - connu, p.reponse, p.texte); }
+      } else {
+        const inconnus = [s.valeur, s.total].filter(v => v === null).length;
+        assert.strictEqual(inconnus, 1, 'une seule valeur inconnue : ' + p.texte);
+        if (s.total === null) { assert.strictEqual(s.n * s.valeur, p.reponse, p.texte); }
+        else { assert.strictEqual(s.total / s.n, p.reponse, p.texte); assert.strictEqual(s.total % s.n, 0); }
+      }
+      // les nombres du schéma apparaissent dans l'énoncé
+      const nombres = [s.total, s.valeur, s.n, ...(s.parties || [])].filter(v => v !== null && v !== undefined);
+      nombres.forEach(v => { if (s.type === 'groupes' && v === s.total) { return; } assert.ok(new RegExp('(^|[^0-9])' + v + '([^0-9]|$)').test(p.texte), 'nombre ' + v + ' absent de : ' + p.texte); });
+    }
+  }
+});
 test('problème « monnaie » : le vendeur rend bien p − c', () => {
   const p = E.probleme(1, () => 0.5);
   const m = p.texte.match(/avec (\d+) euros\. Ton ticket coûte (\d+)/);

@@ -171,37 +171,43 @@
       var a = alea(2, 9, rng), b = alea(2, 9, rng);
       return { operation: 'add', unite: 'euros', reponse: a + b,
         texte: 'Tu achètes du pain à ' + a + ' euros et du lait à ' + b + ' euros. Combien tu paies en tout ?',
-        aide: 'On cherche le total. On ajoute : ➕' };
+        aide: 'On cherche le total. On ajoute : ➕',
+        schema: { type: 'parties', total: null, parties: [a, b], unite: 'euros' } };
     },
     function (rng) {
       var p = [10, 20, 50][alea(0, 2, rng)], c = alea(3, p - 2, rng);
       return { operation: 'sub', unite: 'euros', reponse: p - c,
         texte: 'Tu paies avec ' + p + ' euros. Ton ticket coûte ' + c + ' euros. Combien le vendeur te rend ?',
-        aide: 'On cherche ce qui reste. On enlève : ➖' };
+        aide: 'On cherche ce qui reste. On enlève : ➖',
+        schema: { type: 'parties', total: p, parties: [c, null], unite: 'euros' } };
     },
     function (rng) {
       var t = alea(2, 4, rng), n = alea(5, 12, rng);
       return { operation: 'mul', unite: 'euros', reponse: t * n,
         texte: 'Un ticket de bus coûte ' + t + ' euros. Tu prends le bus ' + n + ' fois. Combien tu paies en tout ?',
-        aide: 'On répète le même prix plusieurs fois. On multiplie : ✖️' };
+        aide: 'On répète le même prix plusieurs fois. On multiplie : ✖️',
+        schema: { type: 'groupes', n: n, valeur: t, total: null, unite: 'euros' } };
     },
     function (rng) {
       var n = alea(3, 6, rng), q = alea(4, 12, rng);
       return { operation: 'div', unite: 'euros', reponse: q,
         texte: n + ' amis partagent une pizza de ' + (n * q) + ' euros. Chacun paie la même somme. Combien paie chaque ami ?',
-        aide: 'On partage en parts égales. On divise : ➗' };
+        aide: 'On partage en parts égales. On divise : ➗',
+        schema: { type: 'groupes', n: n, valeur: null, total: n * q, unite: 'euros' } };
     },
     function (rng) {
       var d = alea(8, 10, rng), f = alea(14, 18, rng);
       return { operation: 'sub', unite: 'heures', reponse: f - d,
         texte: 'Le cours commence à ' + d + ' h et finit à ' + f + ' h. Combien d\'heures dure le cours ?',
-        aide: 'On cherche la durée. On enlève l\'heure de début : ➖' };
+        aide: 'On cherche la durée. On enlève l\'heure de début : ➖',
+        schema: { type: 'parties', total: f, parties: [d, null], unite: 'heures' } };
     },
     function (rng) {
       var k = alea(12, 45, rng), j = alea(3, 6, rng);
       return { operation: 'mul', unite: 'km', reponse: k * j,
         texte: 'Tu fais ' + k + ' km par jour. Tu fais ça pendant ' + j + ' jours. Combien de km en tout ?',
-        aide: 'On répète la même distance. On multiplie : ✖️' };
+        aide: 'On répète la même distance. On multiplie : ✖️',
+        schema: { type: 'groupes', n: j, valeur: k, total: null, unite: 'km' } };
     }
   ];
 
