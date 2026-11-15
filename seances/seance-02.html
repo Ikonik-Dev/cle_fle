@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Séance 2 : calculer en voyant — Maths FLE</title>
+  <meta name="description" content="Séance 2 : voir la retenue avec des blocs, calculer sur une droite, multiplier et diviser avec un rectangle, résoudre des problèmes avec des schémas.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/reglages.js"></script>
+</head>
+<body>
+  <noscript><p class="carte">Cette page a besoin de JavaScript pour fonctionner. Demande à ton formateur de l'activer.</p></noscript>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-ligne">
+      <h1>Séance 2 · Calculer en voyant</h1>
+      <div class="entete-outils">
+        <a class="btn btn-clair" href="../index.html"><span aria-hidden="true">🏠</span> Accueil</a>
+        <span id="reglages-bouton"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur">
+    <nav aria-label="Les étapes de la séance"><ol class="parcours" id="parcours"></ol></nav>
+    <p id="etape-texte" class="discret" aria-live="polite"></p>
+    <div class="barre" role="progressbar" aria-label="Avancement dans la séance" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="barre-av"></span></div>
+
+    <!-- ============ 0. ON DÉMARRE ============ -->
+    <section class="etape" id="s0" aria-labelledby="t0" data-titre-court="On démarre">
+      <h2 id="t0" tabindex="-1">1. On démarre doucement</h2>
+      <p class="grand">Aujourd'hui, on regarde les calculs autrement : avec des dessins, des objets et des astuces.</p>
+      <p>Pas de note. Pas de chronomètre. Chacun va à son rythme.</p>
+
+      <div class="carte">
+        <h3>Nos règles</h3>
+        <ol class="regles">
+          <li>On a le droit de se tromper. Une erreur, c'est une information.</li>
+          <li>On a le droit de demander de répéter, ou d'expliquer autrement.</li>
+          <li>Plusieurs méthodes sont possibles. Ta méthode compte aussi.</li>
+          <li>On peut dessiner, compter sur ses doigts, utiliser du papier.</li>
+          <li>On peut sauter un exercice et y revenir.</li>
+        </ol>
+      </div>
+
+      <div class="carte">
+        <h3>Comment je me sens avec les maths aujourd'hui ?</h3>
+        <p>Il n'y a pas de bonne réponse. Cette réponse reste sur ton écran. Tu pourras la changer à la fin.</p>
+        <fieldset><legend>Aujourd'hui, les maths pour moi, c'est plutôt…</legend>
+          <div class="choix">
+            <label><input type="radio" name="meteo-debut" value="À l'aise"> <span aria-hidden="true">☀️</span> À l'aise</label>
+            <label><input type="radio" name="meteo-debut" value="Ça va"> <span aria-hidden="true">🌤️</span> Ça va</label>
+            <label><input type="radio" name="meteo-debut" value="Un peu d'inquiétude"> <span aria-hidden="true">☁️</span> Un peu d'inquiétude</label>
+            <label><input type="radio" name="meteo-debut" value="Pas à l'aise"> <span aria-hidden="true">🌧️</span> Pas à l'aise</label>
+          </div>
+        </fieldset>
+        <p class="retour" id="meteo-debut-retour" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="carte">
+        <h3>On calcule à voix haute (sans écran)</h3>
+        <p>Le formateur écrit un calcul au tableau. Tu le fais dans ta tête. Puis tu expliques <strong>comment tu as fait</strong>.</p>
+        <p class="astuce">Il y a toujours plusieurs chemins. Par exemple pour <strong>25 + 9</strong> : certains font 25 + 10 − 1, d'autres font 25 + 5 + 4. Les deux sont justes.</p>
+      </div>
+
+      <div class="carte">
+        <h3>Tu n'as pas fini la séance 1 ?</h3>
+        <p>Tu peux y retourner quand tu veux.</p>
+        <div class="rangee">
+          <a class="btn btn-clair" href="seance-01.html#s2">Le défi des 4 opérations</a>
+          <a class="btn btn-clair" href="seance-01.html#s3">Les astuces (doigts, traits, mémory)</a>
+          <a class="btn btn-clair" href="seance-01.html#s4">La vie de tous les jours</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 1. LES BLOCS ============ -->
+    <section class="etape" id="s1" aria-labelledby="t1" data-titre-court="Voir les nombres" hidden>
+      <h2 id="t1" tabindex="-1">2. Voir les nombres avec des blocs</h2>
+      <p>Pour comprendre la <strong>retenue</strong>, on peut la voir.</p>
+      <p class="astuce">C'est comme avec l'argent : <strong>10 pièces de 1 €</strong> = <strong>1 billet de 10 €</strong>. Ici : <strong>10 cubes</strong> = <strong>1 barre</strong>. <strong>10 barres</strong> = <strong>1 carré</strong>.</p>
+      <div class="schema" id="blocs-legende"></div>
+
+      <div class="carte" id="blocs-carte">
+        <h3>Essaie avec tes nombres</h3>
+        <div class="no-print">
+          <fieldset><legend>Je veux voir…</legend>
+            <div class="choix-operation">
+              <label><input type="radio" name="blocs-op" value="add" checked> Une addition</label>
+              <label><input type="radio" name="blocs-op" value="sub"> Une soustraction</label>
+            </div>
+          </fieldset>
+          <div class="rangee">
+            <label for="blocs-a">Premier nombre</label>
+            <input type="text" inputmode="numeric" id="blocs-a" class="reponse" value="47" maxlength="2" autocomplete="off">
+            <span class="grand" id="blocs-signe" aria-hidden="true">+</span>
+            <label for="blocs-b">Deuxième nombre</label>
+            <input type="text" inputmode="numeric" id="blocs-b" class="reponse" value="28" maxlength="2" autocomplete="off">
+            <button type="button" class="btn" id="blocs-go">Voir avec les blocs</button>
+          </div>
+          <p class="discret">Nombres de 1 à 99. Pour une soustraction, le premier nombre est le plus grand.</p>
+        </div>
+        <p class="retour" id="blocs-erreur" role="alert"></p>
+        <div id="blocs-sortie" aria-live="polite"></div>
+        <div class="rangee no-print">
+          <button type="button" class="btn btn-clair" id="blocs-prec"><span aria-hidden="true">←</span> Avant</button>
+          <span class="etat-etape" id="blocs-etat" aria-live="polite"></span>
+          <button type="button" class="btn" id="blocs-suiv">Après <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="rangee no-print" style="margin-top:1rem"><button type="button" class="btn btn-imprimer" data-imprimer="blocs-carte" data-titre="Voir les nombres avec des blocs"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+      </div>
+    </section>
+
+    <!-- ============ 2. LA DROITE ============ -->
+    <section class="etape" id="s2" aria-labelledby="t2" data-titre-court="La droite" hidden>
+      <h2 id="t2" tabindex="-1">3. Additionner et soustraire sur une droite</h2>
+      <p>Tu connais déjà cette méthode : c'est <strong>rendre la monnaie</strong>. Le vendeur ne fait pas de soustraction posée. Il compte en montant.</p>
+      <p class="astuce"><strong>Exemple :</strong> tu paies 83 € un article à 47 €. Le vendeur compte : 47 → 50 (+3), 50 → 80 (+30), 80 → 83 (+3). Il te rend 36 €.</p>
+
+      <div class="carte" id="droite-carte">
+        <h3>Dessine ta droite</h3>
+        <div class="no-print">
+          <fieldset><legend>Je veux voir…</legend>
+            <div class="choix-operation">
+              <label><input type="radio" name="droite-op" value="add" checked> Une addition</label>
+              <label><input type="radio" name="droite-op" value="sub"> Une soustraction (je compte en montant)</label>
+            </div>
+          </fieldset>
+          <div class="rangee">
+            <label for="droite-a">Premier nombre</label>
+            <input type="text" inputmode="numeric" id="droite-a" class="reponse" value="47" maxlength="3" autocomplete="off">
+            <span class="grand" id="droite-signe" aria-hidden="true">+</span>
+            <label for="droite-b">Deuxième nombre</label>
+            <input type="text" inputmode="numeric" id="droite-b" class="reponse" value="28" maxlength="3" autocomplete="off">
+            <button type="button" class="btn" id="droite-go">Dessiner</button>
+          </div>
+        </div>
+        <p class="retour" id="droite-erreur" role="alert"></p>
+        <div id="droite-sortie" aria-live="polite"></div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="droite-carte" data-titre="Calculer sur une droite"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+        <div class="exo no-print" id="exo-droite"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. LE RECTANGLE ============ -->
+    <section class="etape" id="s3" aria-labelledby="t3" data-titre-court="Le rectangle" hidden>
+      <h2 id="t3" tabindex="-1">4. Multiplier et diviser avec un rectangle</h2>
+      <p>Une multiplication, c'est la <strong>surface d'un rectangle</strong>. On le coupe en petits morceaux faciles. Puis on additionne.</p>
+      <p class="astuce"><strong>Exemple :</strong> 14 × 6. On coupe 14 en 10 + 4. 10 × 6 = 60. 4 × 6 = 24. Puis 60 + 24 = 84.</p>
+
+      <div class="carte" id="rect-carte">
+        <h3>Multiplier</h3>
+        <div class="no-print">
+          <div class="rangee">
+            <label for="rect-a">Premier nombre</label>
+            <input type="text" inputmode="numeric" id="rect-a" class="reponse" value="23" maxlength="3" autocomplete="off">
+            <span class="grand" aria-hidden="true">×</span>
+            <label for="rect-b">Deuxième nombre</label>
+            <input type="text" inputmode="numeric" id="rect-b" class="reponse" value="14" maxlength="2" autocomplete="off">
+            <button type="button" class="btn" id="rect-go">Dessiner</button>
+          </div>
+          <p class="discret">Premier nombre de 2 à 999. Deuxième nombre de 2 à 99.</p>
+        </div>
+        <p class="retour" id="rect-erreur" role="alert"></p>
+        <div id="rect-sortie" aria-live="polite"></div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="rect-carte" data-titre="Multiplier avec un rectangle"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+        <div class="exo no-print" id="exo-mul"></div>
+      </div>
+
+      <div class="carte" id="div-carte">
+        <h3>Diviser : trouver le côté qui manque</h3>
+        <p>Diviser, c'est <strong>partager en parts égales</strong>. Dans le rectangle, on connaît la surface et un côté. On cherche l'autre côté.</p>
+        <div class="no-print">
+          <div class="rangee">
+            <label for="div-a">Je partage</label>
+            <input type="text" inputmode="numeric" id="div-a" class="reponse" value="84" maxlength="3" autocomplete="off">
+            <span class="grand" aria-hidden="true">÷</span>
+            <label for="div-b">entre</label>
+            <input type="text" inputmode="numeric" id="div-b" class="reponse" value="4" maxlength="1" autocomplete="off">
+            <button type="button" class="btn" id="div-go">Dessiner</button>
+          </div>
+          <p class="discret">Un nombre de 1 à 999, partagé entre 2 et 9.</p>
+        </div>
+        <p class="retour" id="div-erreur" role="alert"></p>
+        <div id="div-sortie" aria-live="polite"></div>
+        <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="div-carte" data-titre="Diviser avec un rectangle"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+        <div class="exo no-print" id="exo-div"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROBLÈMES EN SCHÉMAS ============ -->
+    <section class="etape" id="s4" aria-labelledby="t4" data-titre-court="Les problèmes" hidden>
+      <h2 id="t4" tabindex="-1">5. Les problèmes : on dessine d'abord</h2>
+      <p>Avant de calculer, on dessine une barre. Le schéma montre <strong>ce qu'on cherche</strong> (la case avec le « ? »).</p>
+      <ul>
+        <li>On cherche le <strong>total</strong> ? On <strong>ajoute</strong> ou on <strong>multiplie</strong>.</li>
+        <li>On cherche <strong>une partie</strong> ? On <strong>enlève</strong> ou on <strong>divise</strong>.</li>
+      </ul>
+      <div class="grille" id="problemes"></div>
+      <div class="rangee" style="margin-top:1rem">
+        <button type="button" class="btn" id="pb-nouveaux">Nouvelles histoires</button>
+        <button type="button" class="btn btn-imprimer" id="pb-imprimer"><span aria-hidden="true">🖨️</span> Lancer l'impression (avec cadres à dessiner)</button>
+      </div>
+    </section>
+
+    <!-- ============ 5. ASTUCES ============ -->
+    <section class="etape" id="s5" aria-labelledby="t5" data-titre-court="Les astuces" hidden>
+      <h2 id="t5" tabindex="-1">6. Ma boîte à astuces</h2>
+      <p>Ces astuces sont utilisées par beaucoup de gens : en cuisine, aux courses, au travail. Tu peux en choisir <strong>une ou deux</strong> qui te plaisent. Pas besoin de toutes les retenir.</p>
+      <div class="grille" id="astuces"></div>
+      <div class="rangee" style="margin-top:1rem"><button type="button" class="btn btn-imprimer" id="astuces-imprimer"><span aria-hidden="true">🖨️</span> Lancer l'impression de la boîte à astuces</button></div>
+    </section>
+
+    <!-- ============ 6. BILAN ============ -->
+    <section class="etape" id="s6" aria-labelledby="t6" data-titre-court="Mon bilan" hidden>
+      <h2 id="t6" tabindex="-1">7. Mon bilan</h2>
+      <p>Merci pour ton travail. Dis-nous ce qui t'a aidé. Cela nous aide à préparer la suite.</p>
+
+      <form id="bilan-form" onsubmit="return false">
+        <fieldset><legend>Maintenant, les maths pour moi, c'est plutôt…</legend>
+          <div class="choix">
+            <label><input type="radio" name="meteo-fin" value="À l'aise"> <span aria-hidden="true">☀️</span> À l'aise</label>
+            <label><input type="radio" name="meteo-fin" value="Ça va"> <span aria-hidden="true">🌤️</span> Ça va</label>
+            <label><input type="radio" name="meteo-fin" value="Un peu d'inquiétude"> <span aria-hidden="true">☁️</span> Un peu d'inquiétude</label>
+            <label><input type="radio" name="meteo-fin" value="Pas à l'aise"> <span aria-hidden="true">🌧️</span> Pas à l'aise</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Ce qui m'a aidé (tu peux choisir plusieurs réponses)</legend>
+          <div class="choix">
+            <label><input type="checkbox" name="b-aide" value="Les blocs"> Les blocs</label>
+            <label><input type="checkbox" name="b-aide" value="La droite"> La droite</label>
+            <label><input type="checkbox" name="b-aide" value="Le rectangle"> Le rectangle</label>
+            <label><input type="checkbox" name="b-aide" value="Les schémas des problèmes"> Les schémas des problèmes</label>
+            <label><input type="checkbox" name="b-aide" value="Les astuces"> Les astuces</label>
+            <label><input type="checkbox" name="b-aide" value="Les indices"> Les indices</label>
+            <label><input type="checkbox" name="b-aide" value="Parler avec les autres"> Parler avec les autres</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Pour la prochaine fois, je voudrais…</legend>
+          <div class="choix">
+            <label><input type="radio" name="b-suite" value="Plus de dessins"> Plus de dessins</label>
+            <label><input type="radio" name="b-suite" value="Plus d'exercices"> Plus d'exercices</label>
+            <label><input type="radio" name="b-suite" value="Plus de jeux"> Plus de jeux</label>
+            <label><input type="radio" name="b-suite" value="Plus d'explications du formateur"> Plus d'explications du formateur</label>
+          </div>
+        </fieldset>
+        <div class="rangee">
+          <label for="b-revoir">Une chose que je voudrais revoir :</label>
+          <input type="text" id="b-revoir" size="30" autocomplete="off">
+        </div>
+      </form>
+      <div class="rangee" style="margin-top:1rem">
+        <button type="button" class="btn btn-imprimer" id="bilan-imprimer"><span aria-hidden="true">🖨️</span> Lancer l'impression de mon bilan</button>
+      </div>
+      <p class="discret">Ton bilan reste sur cet écran. Il n'est envoyé nulle part. Tu peux l'imprimer pour le donner au formateur.</p>
+    </section>
+
+    <div class="navigation-etapes">
+      <button type="button" class="btn btn-clair" id="btn-prec"><span aria-hidden="true">←</span> Étape précédente</button>
+      <button type="button" class="btn" id="btn-suiv">Étape suivante <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>Maths FLE · séance 2. Les réglages d'affichage (bouton « Affichage ») restent sur cet ordinateur. Aucun nom, aucune donnée n'est envoyé.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/exercices.js"></script>
+  <script src="../assets/js/visuels.js"></script>
+  <script src="../assets/js/astuces.js"></script>
+  <script src="../assets/js/outils.js"></script>
+  <script src="../assets/js/seance-02.js"></script>
+</body>
+</html>
