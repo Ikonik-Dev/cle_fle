@@ -99,6 +99,16 @@
           <p>Chacun a 3 bonbons. Il reste 1 bonbon.</p></article>
       </div>
 
+      <div class="carte" id="retenue-dessin">
+        <h3>🧱 La retenue et l'emprunt, en dessin</h3>
+        <p>Pour <strong>voir</strong> la retenue : <strong>10 cubes = 1 barre</strong>. <strong>10 barres = 1 carré</strong>. C'est comme 10 pièces de 1 € = 1 billet de 10 €.</p>
+        <div id="retenue-sortie"></div>
+        <div class="rangee no-print">
+          <a class="btn btn-clair" href="seance-02.html#s1">Essayer avec mes nombres (séance 2) →</a>
+          <button type="button" class="btn btn-imprimer" data-imprimer="retenue-dessin" data-titre="La retenue et l'emprunt, en dessin"><span aria-hidden="true">🖨️</span> Lancer l'impression</button>
+        </div>
+      </div>
+
       <div class="carte" id="quiz-mots">
         <h3>🎯 Quel est le bon mot ?</h3>
         <p>Lis l'opération. Choisis comment on la dit.</p>
@@ -150,8 +160,10 @@
         </div>
         <div class="rangee" style="margin-top:.8rem">
           <button type="button" class="btn btn-clair" id="defi-poser" aria-pressed="false">Voir l'opération posée</button>
+          <button type="button" class="btn btn-clair" id="defi-schema" aria-pressed="false">Voir un schéma</button>
           <button type="button" class="btn btn-clair" id="defi-ecouter"><span aria-hidden="true">🔊</span> Écouter</button>
         </div>
+        <div class="schema" id="defi-schema-zone" aria-live="polite"></div>
         <p class="retour" id="defi-retour" role="status" aria-live="polite"></p>
         <div class="rangee"><button type="button" class="btn" id="defi-suite" hidden>Question suivante →</button></div>
       </div>
@@ -188,6 +200,7 @@
         <li><a class="btn btn-clair" href="#doigts">🖐️ Table de 9</a></li>
         <li><a class="btn btn-clair" href="#japon">✏️ Traits</a></li>
         <li><a class="btn btn-clair" href="#astuces-liste">🧠 Petites astuces</a></li>
+        <li><a class="btn btn-clair" href="#dessins">🖼️ Droite et rectangle</a></li>
         <li><a class="btn btn-clair" href="#memory">🃏 Mémory</a></li>
       </ul></nav>
 
@@ -246,6 +259,19 @@
         <div class="astuce"><strong>On peut changer l'ordre</strong> pour + et ×.<br><span class="exemple">3 × 8 = 8 × 3 · 4 + 9 = 9 + 4</span></div>
         <div class="astuce"><strong>Vérifier</strong> avec un nombre rond : si le résultat est très loin, je recommence.<br><span class="exemple">98 + 51 → à peu près 100 + 50 = 150</span></div>
         <div class="rangee no-print"><button type="button" class="btn btn-imprimer" data-imprimer="astuces-liste" data-titre="Les petites astuces"><span aria-hidden="true">🖨️</span> Lancer l'impression</button></div>
+      </div>
+
+      <div class="carte" id="dessins">
+        <h3>🖼️ Voir autrement : la droite et le rectangle</h3>
+        <p class="astuce"><strong>La droite</strong> : on compte en montant, comme pour rendre la monnaie. Un saut jusqu'à la dizaine, puis les dizaines, puis le reste.</p>
+        <div id="dessins-droite"></div>
+        <p class="astuce"><strong>Le rectangle</strong> : une multiplication, c'est la surface d'un rectangle. On le coupe en morceaux faciles, puis on additionne.</p>
+        <div id="dessins-rect"></div>
+        <div class="rangee no-print">
+          <a class="btn btn-clair" href="seance-02.html#s2">Essayer la droite (séance 2) →</a>
+          <a class="btn btn-clair" href="seance-02.html#s3">Essayer le rectangle (séance 2) →</a>
+          <button type="button" class="btn btn-imprimer" data-imprimer="dessins" data-titre="La droite et le rectangle"><span aria-hidden="true">🖨️</span> Lancer l'impression</button>
+        </div>
       </div>
 
       <div class="carte" id="memory">
@@ -322,6 +348,7 @@
   </footer>
 
   <script src="../assets/js/exercices.js"></script>
+  <script src="../assets/js/visuels.js"></script>
   <script src="../assets/js/outils.js"></script>
   <script src="../assets/js/seance-01.js"></script>
 </body>

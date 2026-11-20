@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var E = window.Exercices, O = window.Outils;
+  var E = window.Exercices, O = window.Outils, V = window.Visuels;
   var el = O.el;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -114,6 +114,29 @@
      ========================================================= */
   O.boutonsEcoute($('#mots'));
 
+  // Schéma avec légende (SVG de Visuels, sans id : la copie pour l'impression reste intacte).
+  function figure(svg, legende) {
+    var d = el('div', { classe: 'schema' });
+    if (legende) { d.appendChild(el('p', { texte: legende })); }
+    d.insertAdjacentHTML('beforeend', svg);
+    return d;
+  }
+
+  // La retenue (8 + 7) et l'emprunt (32 − 7) en blocs : mêmes dessins que la séance 2.
+  (function () {
+    var zone = $('#retenue-sortie');
+    zone.appendChild(el('h4', { texte: 'La retenue : 8 + 7' }));
+    zone.appendChild(figure(V.blocs(0, 0, 15), 'On met tout ensemble : 15 unités. C\'est trop pour une seule colonne.'));
+    var r = V.regrouper(0, 0, 15);
+    zone.appendChild(figure(V.blocs(r.c, r.d, r.u), 'On échange 10 unités contre 1 dizaine : 1 dizaine et 5 unités. 8 + 7 = 15.'));
+    var e = V.etapesSoustraction(32, 7);
+    zone.appendChild(el('h4', { texte: 'L\'emprunt : 32 − 7' }));
+    zone.appendChild(figure(V.blocs(0, e.depart.d, e.depart.u), 'Voici 32. On veut enlever 7 unités, mais il n\'y en a que 2.'));
+    zone.appendChild(figure(V.blocs(0, e.apresCasse.d, e.apresCasse.u), 'On casse 1 dizaine : elle devient 10 unités. Maintenant : 2 dizaines et 12 unités.'));
+    zone.appendChild(figure(V.blocs(0, e.apresCasse.d, e.apresCasse.u, { retirees: { d: e.retire.d, u: e.retire.u } }), 'On enlève 7 unités (les blocs en pointillés).'));
+    zone.appendChild(figure(V.blocs(0, e.reste.d, e.reste.u), 'Il reste 2 dizaines et 5 unités : 32 − 7 = 25.'));
+  })();
+
   var quiz = { rang: 0, total: 6, premiers: 0, echecs: 0, ex: null };
 
   function quizSuivant() {
@@ -206,6 +229,8 @@
     var poseBtn = $('#defi-poser');
     var pose = $('#defi-pose');
     pose.hidden = true; poseBtn.setAttribute('aria-pressed', 'false'); poseBtn.textContent = 'Voir l\'opération posée';
+    $('#defi-schema-zone').innerHTML = '';
+    $('#defi-schema').setAttribute('aria-pressed', 'false'); $('#defi-schema').textContent = 'Voir un schéma';
     poseBtn.hidden = defi.op === 'div';
     if (defi.op !== 'div') { pose.textContent = E.pose(ex); }
     retour($('#defi-retour'), '');
@@ -277,6 +302,35 @@
     b.textContent = pose.hidden ? 'Voir l\'opération posée' : 'Cacher l\'opération posée';
   });
   $('#defi-ecouter').addEventListener('click', function () { O.lire(defi.serie[defi.i].lecture); });
+
+  // Schéma d'aide : il montre la méthode sans donner la réponse
+  // (droite : premier saut seulement ; rectangle : morceaux sans le total ; barres : le « ? » reste à trouver).
+  function schemaDefi(ex) {
+    var de, vers, n;
+    if (ex.op === 'add' || ex.op === 'sub') {
+      de = ex.op === 'add' ? ex.a : ex.b; vers = ex.op === 'add' ? ex.a + ex.b : ex.a;
+      n = V.sautsMontee(de, vers).sauts.length;
+      return { svg: V.droiteSauts(de, vers, { visibles: Math.min(1, n - 1) }).svg,
+        texte: ex.op === 'add' ? 'Sur la droite, je pars de ' + ex.a + ' et je fais des sauts. Le premier va jusqu\'à la dizaine.'
+          : 'Sur la droite, je compte en montant de ' + ex.b + ' jusqu\'à ' + ex.a + ', comme pour rendre la monnaie.' };
+    }
+    if (ex.op === 'mul') {
+      if (V.decomposer(ex.a).length * V.decomposer(ex.b).length === 1) {
+        return { svg: V.barres({ type: 'groupes', n: ex.b, valeur: ex.a, total: null, unite: '' }), texte: ex.b + ' groupes de ' + ex.a + '. On cherche le total.' };
+      }
+      return { svg: V.rectangle(ex.a, ex.b).svg, texte: 'Je coupe le rectangle en morceaux faciles. Il reste à additionner les morceaux.' };
+    }
+    return { svg: V.barres({ type: 'groupes', n: ex.b, valeur: null, total: ex.a, unite: '' }), texte: ex.a + ' partagé en ' + ex.b + ' parts égales. On cherche une part.' };
+  }
+  $('#defi-schema').addEventListener('click', function () {
+    var b = $('#defi-schema'), zone = $('#defi-schema-zone'), ouvert = b.getAttribute('aria-pressed') === 'true';
+    zone.innerHTML = '';
+    if (ouvert) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Voir un schéma'; return; }
+    var s = schemaDefi(defi.serie[defi.i]);
+    zone.appendChild(el('p', { texte: s.texte }));
+    zone.insertAdjacentHTML('beforeend', s.svg);
+    b.setAttribute('aria-pressed', 'true'); b.textContent = 'Cacher le schéma';
+  });
   $('#defi-refaire').addEventListener('click', function () { $('#defi-fin').hidden = true; $('#defi-choix').hidden = false; $('#defi-go').focus(); });
   $('#defi-niv-suivant').addEventListener('click', function () {
     defi.niv = Math.min(3, defi.niv + 1);
@@ -438,6 +492,19 @@
     dessinerJaponaise();
   });
   dessinerJaponaise();
+
+  // --- La droite et le rectangle (exemples fixes ; les outils interactifs sont dans la séance 2)
+  (function () {
+    var d = $('#dessins-droite'), r = $('#dessins-rect');
+    var add = V.droiteSauts(47, 75), sub = V.droiteSauts(47, 83);
+    d.appendChild(el('h4', { texte: '47 + 28' }));
+    d.appendChild(figure(add.svg, 'Je pars de 47. Sauts : +3, +20, +5. Total des sauts : 28. J\'arrive à 75.'));
+    d.appendChild(el('h4', { texte: '83 − 47 (je rends la monnaie)' }));
+    d.appendChild(figure(sub.svg, 'Je compte de 47 jusqu\'à 83. Sauts : +3, +30, +3 = 36. Donc 83 − 47 = 36.'));
+    var rect = V.rectangle(14, 6);
+    r.appendChild(el('h4', { texte: '14 × 6' }));
+    r.appendChild(figure(rect.svg, 'On coupe 14 en 10 + 4. 10 × 6 = 60. 4 × 6 = 24. Puis 60 + 24 = 84.'));
+  })();
 
   // --- Mémory
   var POOL = [['3 × 4', 12], ['5 × 6', 30], ['2 × 9', 18], ['7 + 8', 15], ['9 − 4', 5], ['6 × 6', 36], ['12 ÷ 3', 4], ['4 × 5', 20],
