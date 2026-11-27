@@ -476,3 +476,20 @@ table.deroule th { background: var(--secondaire); color: var(--secondaire-texte)
   .feuille.fiche .comptage { font-size: 10.5pt; line-height: 1.8; }
   .feuille.fiche .case-comptage { width: 11mm; height: 7mm; }
 }
+
+/* Fiches division « points et cases » */
+.fiche svg.points { background: #ffffff; border: 2px solid var(--bordure); border-radius: .6rem; max-width: 100%; height: auto; display: block; margin: .3rem auto; padding: .3rem; }
+.fiche .zone-cases svg { width: 100%; height: auto; display: block; }
+.fiche .gros-point.vide { background: #ffffff; border: 3px solid #111111; box-sizing: border-box; }
+.fiche .cadre-paquet { display: inline-block; width: 2.4rem; height: 1rem; border: 3px dashed #0b4fc0; border-radius: .6rem; vertical-align: middle; }
+.fiche .petit { margin: 0 0 .3rem; }
+@media print {
+  .feuille.fiche svg.points { border: 1pt solid #000000 !important; max-height: 70mm; width: auto !important; }
+  .feuille.fiche .zone-cases svg { max-height: 62mm; }
+  .feuille.fiche .gros-point.vide { background: #ffffff !important; }
+}
+@media print {
+  .feuille.fiche .niveau .corrige svg.points { max-height: 44mm; }
+  .feuille.fiche .niveau .corrige .pas-corrige { font-size: 10pt; }
+  .feuille.fiche .niveau .corrige .exo-titre { font-size: 14pt; margin-bottom: 1mm; }
+}
