@@ -415,3 +415,64 @@ table.deroule th { background: var(--secondaire); color: var(--secondaire-texte)
   .feuille .cartes h3 { font-size: 13pt; margin-bottom: 2mm; }
   .feuille .liste-calculs li { border-left: 2pt solid #000000; background: #ffffff !important; }
 }
+
+/* ==========================================================
+   Fiches imprimables : multiplication avec des traits
+   ========================================================== */
+.fiche-page { background: var(--carte); color: var(--texte); border: 3px solid var(--bordure); border-radius: var(--rayon); padding: 1.2rem 1.4rem; margin-bottom: 1.6rem; }
+.fiche-page h2 { margin-top: 0; }
+.fiche svg.traits { background: #ffffff; border: 2px solid var(--bordure); border-radius: .6rem; max-width: 100%; height: auto; display: block; margin: .3rem auto; }
+.fiche .fig-ligne { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: start; }
+.fiche figure { margin: 0; }
+.fiche figcaption { font-weight: 700; text-align: center; margin-top: .2rem; }
+.fiche .encadre { border: 3px solid var(--bordure); background: var(--secondaire); color: var(--secondaire-texte); border-radius: .8rem; padding: .5rem 1rem; margin: .8rem 0; max-width: none; }
+.fiche .encadre p { margin: .3rem 0; }
+.fiche ol.pas { max-width: none; padding-left: 1.6rem; }
+.fiche ol.pas li { margin-bottom: .5rem; }
+.fiche .legende-traits { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; max-width: none; }
+.fiche .mini { width: 3rem; height: .7rem; vertical-align: middle; }
+.fiche .gros-point { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; background: #111111; vertical-align: middle; }
+.fiche table { border-collapse: collapse; width: 100%; }
+.fiche th, .fiche td { border: 2px solid var(--bordure); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+.fiche thead th { background: var(--secondaire); color: var(--secondaire-texte); }
+.fiche .exos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.fiche .exo-fiche { border: 3px solid var(--bordure); border-radius: .8rem; padding: .6rem .9rem; break-inside: avoid; }
+.fiche .exo-titre { font-size: 1.5rem; font-weight: 700; margin: 0 0 .3rem; }
+.fiche .zone-dessin { background: #ffffff; border: 2px dashed var(--bordure); border-radius: .5rem; height: 15rem; }
+.fiche .zone-dessin svg { width: 100%; height: 100%; display: block; }
+.fiche .case-comptage { display: inline-block; width: 3rem; height: 2rem; border: 2px solid var(--bordure); vertical-align: middle; background: #ffffff; }
+.fiche .trait-ligne { display: inline-block; width: 60%; border-bottom: 2px solid var(--bordure); height: 1.4rem; vertical-align: bottom; }
+.fiche .trait-ligne.court { width: 30%; }
+.fiche .ligne-libre { border-bottom: 2px solid var(--bordure); height: 2rem; }
+.fiche .bilan { list-style: none; padding: 0; font-size: 1.2rem; }
+.fiche .consigne { font-weight: 700; }
+.fiche .pas-corrige { max-width: none; margin: .3rem 0 0; padding-left: 1.4rem; }
+.fiche .nom-ligne { margin-top: 0; }
+
+@media print {
+  .feuille.fiche { font-size: 11.5pt; line-height: 1.35; }
+  .feuille.fiche .fiche-page { break-after: page; break-inside: avoid; border: 0; border-radius: 0; padding: 0; margin: 0; background: #ffffff !important; }
+  .feuille.fiche .fiche-page:last-child { break-after: auto; }
+  .feuille.fiche h2 { font-size: 17pt; margin: 0 0 3mm; }
+  .feuille.fiche h3 { font-size: 13.5pt; margin: 4mm 0 2mm; }
+  .feuille.fiche .grand { font-size: 13.5pt; }
+  .feuille.fiche p, .feuille.fiche li { margin-top: 1mm; margin-bottom: 1mm; }
+  .feuille.fiche svg.traits { border: 1pt solid #000000 !important; }
+  .feuille.fiche .fig-ligne { grid-template-columns: repeat(2, 1fr); gap: 4mm; }
+  .feuille.fiche .encadre { border: 1.5pt solid #000000; background: #ffffff !important; padding: 2mm 4mm; margin: 3mm 0; }
+  .feuille.fiche th, .feuille.fiche td { border: 1pt solid #000000; padding: 1.5mm 2.5mm; }
+  .feuille.fiche thead th { background: #e6e6e6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .feuille.fiche .exos { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+  .feuille.fiche .exo-fiche { border: 1.5pt solid #000000; padding: 3mm 4mm; }
+  .feuille.fiche .exo-titre { font-size: 16pt; }
+  .feuille.fiche .zone-dessin { height: 64mm; border: 1pt dashed #000000; }
+  .feuille.fiche .case-comptage { border: 1.5pt solid #000000; width: 14mm; height: 8mm; }
+  .feuille.fiche .trait-ligne, .feuille.fiche .ligne-libre { border-bottom: 1pt solid #000000; }
+  .feuille.fiche .ligne-libre { height: 9mm; }
+  .feuille.fiche .niveau .corrige svg.traits { max-height: 52mm; }
+  .feuille.fiche .gros-point { background: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media print {
+  .feuille.fiche .comptage { font-size: 10.5pt; line-height: 1.8; }
+  .feuille.fiche .case-comptage { width: 11mm; height: 7mm; }
+}
