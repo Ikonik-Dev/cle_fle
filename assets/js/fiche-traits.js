@@ -173,7 +173,33 @@
     return page('', p1) + page('', p2) + page('', p3) + page('', voc) + page('', plan) + page('', corrige);
   }
 
-  racine.innerHTML = version === 'corrige' ? corrige() : version === 'formateur' ? formateur() : stagiaire();
+  /* ---------- Exercices supplémentaires (« traits + ») : 4 exercices par page ---------- */
+  function parPages(n, fn, suffixe) {
+    var html = '', ex = n.exercices;
+    for (var i = 0; i < ex.length; i += 4) {
+      html += page('niveau n' + n.id, '<h2>' + n.icone + ' ' + n.titre + (suffixe || '') + (i ? ' (suite)' : '') + '</h2><p class="consigne">' + n.consigne + '</p>' +
+        (fn === exoStagiaire ? '<p class="rappel"><strong>Je me rappelle :</strong> traits pleins ↘ pour le 1er nombre · pointillés ↗ pour le 2e · un grand espace entre deux groupes · je compte de <strong>droite à gauche</strong>.</p>' : '') +
+        '<div class="exos">' + ex.slice(i, i + 4).map(function (e) { return fn(e[0], e[1]); }).join('') + '</div>');
+    }
+    return html;
+  }
+  function plus() {
+    var a = T.EXEMPLES.simple;
+    return page('', nomLigne() + '<h2>✏️ Les traits · exercices en plus</h2><p class="grand">24 exercices pour s\'entraîner. Je choisis mon niveau. Je peux sauter des exercices.</p>' + legende() +
+        '<h3>Rappel : ' + op(a[0], a[1]) + '</h3><div class="fig-ligne">' + figure(a[0], a[1], 2, '1. Je dessine les traits') + figure(a[0], a[1], 4, '2. Je compte les points par zone : ' + (a[0] * a[1])) + '</div>' +
+        '<div class="encadre"><p><strong>Retenue :</strong> si une zone a 10 points ou plus, j\'écris le chiffre des unités et je retiens le reste pour la zone de gauche. Je commence à <strong>droite</strong>.</p></div>') +
+      T.NIVEAUX_PLUS.map(function (n) { return parPages(n, exoStagiaire); }).join('');
+  }
+  function plusCorrige() {
+    var tab = '<table class="grille-res"><thead><tr><th scope="col">Exercice</th><th scope="col">Points par zone (gauche → droite)</th><th scope="col">Résultat</th></tr></thead><tbody>' +
+      T.NIVEAUX_PLUS.map(function (n) {
+        return n.exercices.map(function (e) { var r = T.resolution(e[0], e[1]); return '<tr><td>' + n.icone + ' ' + op(e[0], e[1]) + '</td><td>' + r.zones.join(' · ') + '</td><td><strong>' + (e[0] * e[1]) + '</strong></td></tr>'; }).join('');
+      }).join('') + '</tbody></table>';
+    return page('', '<h2>✅ Exercices en plus · corrigé</h2>' + tab) +
+      T.NIVEAUX_PLUS.map(function (n) { return parPages(n, exoCorrige, ' · corrigé'); }).join('');
+  }
+
+  racine.innerHTML = version === 'corrige' ? corrige() : version === 'formateur' ? formateur() : version === 'plus' ? plus() : version === 'plus-corrige' ? plusCorrige() : stagiaire();
 
   // Impression : on copie la fiche entière (sans boutons ni ids) dans la zone d'impression.
   document.getElementById('btn-imprimer').addEventListener('click', function () {

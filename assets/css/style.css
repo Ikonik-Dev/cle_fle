@@ -493,3 +493,19 @@ table.deroule th { background: var(--secondaire); color: var(--secondaire-texte)
   .feuille.fiche .niveau .corrige .pas-corrige { font-size: 10pt; }
   .feuille.fiche .niveau .corrige .exo-titre { font-size: 14pt; margin-bottom: 1mm; }
 }
+
+/* Fiches pourcentages */
+.fiche svg.barre-pct, .fiche svg.grille-pct { background: #ffffff; display: block; margin: .3rem auto; height: auto; }
+.fiche .exo-titre.probleme { font-size: 1.1rem; }
+.fiche .trait-ligne.long { width: 95%; }
+@media print {
+  .feuille.fiche .exo-fiche.pct { padding: 2.5mm 3.5mm; }
+  .feuille.fiche .exo-fiche.pct .exo-titre { font-size: 14pt; }
+  .feuille.fiche .exo-fiche.pct .exo-titre.probleme { font-size: 11pt; }
+  .feuille.fiche .exo-fiche.pct .ligne-reponse { margin: 3mm 0; }
+  .feuille.fiche svg.grille-pct { max-height: 55mm; width: auto !important; }
+  .feuille.fiche .corrige .pas-corrige { font-size: 10pt; }
+}
+@media print {
+  .feuille.fiche .grille-res th, .feuille.fiche .grille-res td { padding: 1mm 2mm; font-size: 10pt; }
+}

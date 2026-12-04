@@ -20,6 +20,18 @@
       consigne: 'Il y a une retenue : une zone a 10 points ou plus.',
       exercices: [[14, 6], [23, 14], [15, 12], [32, 15]] }
   ];
+  // Exercices supplémentaires (fiche « traits + ») : mêmes règles par niveau, aucun doublon avec NIVEAUX.
+  var NIVEAUX_PLUS = [
+    { id: 1, icone: '🌱', titre: 'Niveau 1 · Je démarre',
+      consigne: 'Un nombre à 2 chiffres × un nombre à 1 chiffre. Pas de retenue.',
+      exercices: [[13, 3], [22, 4], [31, 3], [41, 2], [23, 3], [12, 4], [33, 2], [24, 2]] },
+    { id: 2, icone: '🌿', titre: 'Niveau 2 · Je m\'entraîne',
+      consigne: 'Deux nombres à 2 chiffres. Pas de retenue.',
+      exercices: [[11, 12], [21, 13], [12, 12], [22, 11], [11, 23], [32, 12], [13, 13], [23, 12]] },
+    { id: 3, icone: '🌳', titre: 'Niveau 3 · Je progresse',
+      consigne: 'Il y a une retenue : une zone a 10 points ou plus.',
+      exercices: [[16, 4], [25, 3], [17, 3], [26, 4], [24, 13], [21, 15], [34, 12], [15, 15]] }
+  ];
   // Exemples du mode d'emploi (ils ne sont pas dans les niveaux).
   var EXEMPLES = { simple: [12, 3], retenue: [14, 6], double: [12, 13] };
 
@@ -155,7 +167,7 @@
   }
 
   return {
-    NIVEAUX: NIVEAUX, EXEMPLES: EXEMPLES, NOMS_ZONES: NOMS_ZONES, POSITIONS: POSITIONS,
+    NIVEAUX: NIVEAUX, NIVEAUX_PLUS: NIVEAUX_PLUS, EXEMPLES: EXEMPLES, NOMS_ZONES: NOMS_ZONES, POSITIONS: POSITIONS,
     noms: noms, positions: positions, resolution: resolution, dessin: dessin, grille: grille
   };
 });

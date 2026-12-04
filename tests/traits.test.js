@@ -102,4 +102,15 @@ test('grille : valide, sans id', () => {
   const g = T.grille(10, 8);
   assert.ok(g.includes('<circle') && !/NaN|undefined| id="|url\(#/.test(g));
 });
+test('exercices + : 3 niveaux × 8, sans doublon (ni avec la fiche de base), mêmes règles', () => {
+  const plus = [].concat(...T.NIVEAUX_PLUS.map(n => n.exercices));
+  assert.strictEqual(plus.length, 24);
+  const base = new Set(toutes.map(p => p.join('x')));
+  assert.strictEqual(new Set(plus.map(p => p.join('x'))).size, 24);
+  plus.forEach(p => assert.ok(!base.has(p.join('x')), p.join('x')));
+  plus.forEach(([a, b]) => { assert.strictEqual(T.resolution(a, b).resultat, a * b); assert.ok(!/0/.test(a + '' + b)); });
+  T.NIVEAUX_PLUS[0].exercices.forEach(([a, b]) => assert.ok(a >= 10 && a <= 99 && b <= 9 && !T.resolution(a, b).avecRetenue, a + 'x' + b));
+  T.NIVEAUX_PLUS[1].exercices.forEach(([a, b]) => assert.ok(a >= 10 && b >= 10 && !T.resolution(a, b).avecRetenue, a + 'x' + b));
+  T.NIVEAUX_PLUS[2].exercices.forEach(([a, b]) => { const r = T.resolution(a, b); assert.ok(r.avecRetenue && Math.max(...r.zones) <= 25, a + 'x' + b); });
+});
 console.log('\n' + nb + ' groupes de tests réussis' + (process.exitCode ? ' — AVEC ÉCHECS' : '.'));
